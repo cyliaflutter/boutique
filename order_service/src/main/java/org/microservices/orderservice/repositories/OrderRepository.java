@@ -1,3 +1,4 @@
+/**
 package org.microservices.orderservice.repositories;
 
 import org.microservices.orderservice.entities.Order;
@@ -10,7 +11,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** In-memory stand-in for a JpaRepository (no persistence for now). */
+In-memory stand-in for a JpaRepository (no persistence for now).
 @Repository
 public class OrderRepository {
 
@@ -34,4 +35,22 @@ public class OrderRepository {
         store.put(order.getId(), order);
         return order;
     }
+}
+
+*/
+
+package org.microservices.orderservice.repositories;
+
+import org.microservices.orderservice.entities.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface OrderRepository extends JpaRepository<Order, Long> {
+
+    List<Order> findByCustomerId(Long customerId);
+
+    List<Order> findAllByOrderByIdAsc();
 }

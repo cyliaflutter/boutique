@@ -1,4 +1,4 @@
-package org.microservices.customer_service.repositories;
+/** package org.microservices.customer_service.repositories;
 
 import org.microservices.customer_service.entities.Customer;
 import org.springframework.stereotype.Repository;
@@ -9,12 +9,15 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+**/
 
 /**
  * In-memory stand-in for a JpaRepository (no persistence for now).
  * The method names match JpaRepository, so switching to JPA later
  * only means turning this class into an interface.
  */
+
+/**
 @Repository
 public class CustomerRepository {
 
@@ -59,4 +62,27 @@ public class CustomerRepository {
                         .toLowerCase().contains(needle))
                 .toList();
     }
+}
+
+ */
+
+package org.microservices.customer_service.repositories;
+
+import org.microservices.customer_service.entities.Customer;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface CustomerRepository extends JpaRepository<Customer, Long> {
+
+    @Query("""
+            SELECT c FROM Customer c
+            WHERE LOWER(CONCAT(COALESCE(c.firstName, ''), ' ', COALESCE(c.lastName, '')))
+                  LIKE LOWER(CONCAT('%', :name, '%'))
+            """)
+    List<Customer> findByNameContainingIgnoreCase(@Param("name") String name);
 }
