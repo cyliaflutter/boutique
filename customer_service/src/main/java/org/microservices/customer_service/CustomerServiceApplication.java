@@ -1,17 +1,18 @@
-package org.microservices.customer_service;
+package org.microservices.customer_service; // Définir le package
 
-import org.microservices.customer_service.entities.Customer;
-import org.microservices.customer_service.repositories.CustomerRepository;
-import org.springframework.boot.CommandLineRunner;
+// Importation des dépendances Spring Boot
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
 
+// Annotation pour déclarer que cette classe est le point d'entrée de l'application Spring Boot
 @SpringBootApplication
 public class CustomerServiceApplication {
 
     public static void main(String[] args) {
+        // Démarrer le service
         SpringApplication.run(CustomerServiceApplication.class, args);
-        System.out.println("Customer Rest Service is running...");
+        // Afficher un message pour confirmer le démarrage
+        System.out.println("Customer Service is running...");
     }
 }
+
