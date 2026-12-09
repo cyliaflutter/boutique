@@ -37,7 +37,7 @@ public class OrderRepository {
     }
 }
 
-*/
+
 
 package org.microservices.orderservice.repositories;
 
@@ -53,4 +53,21 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByCustomerId(Long customerId);
 
     List<Order> findAllByOrderByIdAsc();
+}
+ */
+package org.microservices.orderservice.repositories;
+
+import org.microservices.orderservice.entities.Order;
+import org.microservices.orderservice.entities.OrderStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface OrderRepository extends JpaRepository<Order, Long> {
+
+    List<Order> findByCustomerIdOrderByIdAsc(Long customerId);
+
+    List<Order> findByCustomerIdAndStatusOrderByIdAsc(Long customerId, OrderStatus status);
 }

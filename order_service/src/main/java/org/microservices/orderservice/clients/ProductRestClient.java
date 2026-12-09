@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 // Contract to agree with B: these 3 endpoints on product-service.
-@FeignClient(name = "product-service", url = "${services.product.url}")
+@FeignClient(name = "product-service")
 public interface ProductRestClient {
 
     @GetMapping("/products/{id}")
