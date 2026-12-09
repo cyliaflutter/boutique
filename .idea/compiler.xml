@@ -7,7 +7,9 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="eureka-service" />
         <module name="product_service" />
+        <module name="gateway_service" />
       </profile>
       <profile name="Annotation profile for review_service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -25,6 +27,8 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="customer_service" options="-parameters" />
+      <module name="eureka-service" options="-parameters" />
+      <module name="gateway_service" options="-parameters" />
       <module name="order_service" options="-parameters" />
       <module name="product_service" options="-parameters" />
       <module name="review_service" options="-parameters" />

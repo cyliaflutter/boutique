@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ProductDTO {
     private Long id;
-    private String name;
+    private String title;
     private double price;
     private int stock;
 }
