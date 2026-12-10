@@ -8,18 +8,18 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="eureka-service" />
-        <module name="config_service" />
         <module name="product_service" />
+        <module name="config_service (1)" />
         <module name="gateway_service" />
       </profile>
-      <profile name="Annotation profile for Unknown" enabled="true">
+      <profile name="Annotation profile for order_service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/4.2.0/spring-boot-configuration-processor-4.2.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
         </processorPath>
-        <module name="config_service (1)" />
+        <module name="order_service" />
       </profile>
       <profile name="Annotation profile for review_service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -31,24 +31,19 @@
         </processorPath>
         <module name="customer_service" />
         <module name="review_service" />
-        <module name="order_service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="config-service" target="1.8" />
-      <module name="config-service (1)" target="17" />
-      <module name="config_service (2)" target="17" />
+      <module name="config_service" target="1.8" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="config-service" options="-parameters" />
-      <module name="config-service (1)" options="-parameters" />
       <module name="config_service" options="-parameters" />
       <module name="config_service (1)" options="-parameters" />
-      <module name="config_service (2)" options="-parameters" />
       <module name="customer_service" options="-parameters" />
       <module name="eureka-service" options="-parameters" />
+      <module name="eureka_service" options="-parameters" />
       <module name="gateway_service" options="-parameters" />
       <module name="order_service" options="-parameters" />
       <module name="product_service" options="-parameters" />

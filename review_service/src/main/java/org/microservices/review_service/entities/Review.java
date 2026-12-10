@@ -7,13 +7,19 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+// utiliser lombok pour créer automatiquement les getters, setters et constructeur
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-// Only ids of other services' data are stored, never their objects.
 @Entity
 @Table(name = "reviews")
 @Data
@@ -25,10 +31,17 @@ public class Review {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     private Long productId;
-    private Long customerId;
-    private int rating;            // 1 à 5
 
+    @NotNull
+    private Long customerId;
+
+    @Min(1)
+    @Max(5)
+    private int rating; // Note comprise entre 1 et 5
+
+    @Size(max = 1000)
     @Column(length = 1000)
     private String comment;
 

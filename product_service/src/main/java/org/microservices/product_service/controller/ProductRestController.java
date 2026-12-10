@@ -1,6 +1,8 @@
 package org.microservices.product_service.controller;
 
 import java.util.List;
+import jakarta.validation.Valid;
+
 import org.microservices.product_service.model.Product;
 import org.microservices.product_service.service.ProductService;
 import org.springframework.web.bind.annotation.*;
@@ -26,12 +28,13 @@ public class ProductRestController {
     }
 
     @PostMapping
-    public Product create(@RequestBody Product product) {
+    public Product create(@Valid @RequestBody Product product) {
         return service.create(product);
     }
 
     @PutMapping("/{id}")
-    public Product update(@PathVariable("id") Long id, @RequestBody Product product) {
+    public Product update(@PathVariable("id") Long id,
+                          @Valid @RequestBody Product product) {
         return service.update(id, product);
     }
 
