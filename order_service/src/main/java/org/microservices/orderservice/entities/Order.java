@@ -20,7 +20,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-// Only ids of other services' data are stored, never their objects.
 
 // Indique que cette classe correspond à une entité en base de données
 @Entity
@@ -56,10 +55,10 @@ public class Order {
     @NotNull
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
-    //le timestap de la creation( pour le suivi de la commande et géstion des deadline , priorités...)
+    //le timestamp de la creation( pour le suivi de la commande et géstion des deadline , priorités...)
     private LocalDateTime createdAt;
 
-    //denerer  le timestamp automatiquement grace a something idk
+    //cette annotation JPA permet d'indiquer que la méthode onCreate() qui ajoute la date et heure, doit être exécutée automatiquement juste avant l'ajout d'une commande.
     @PrePersist
     void onCreate() {
         if (createdAt == null) {
