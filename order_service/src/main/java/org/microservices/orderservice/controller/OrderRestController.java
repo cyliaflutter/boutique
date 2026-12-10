@@ -54,7 +54,7 @@ public class OrderRestController {
         return service.findByStatus(status);
     }
 
-    // GET /orders/{id}/status : renvoie uniquement le statut d'une commande (pour savoir si elle a été expédiée)
+    // GET /orders/{id}/status : renvoie uniquement le statut d'une commande
     @GetMapping("/{id}/status")
     public Map<String, Object> getStatus(@PathVariable Long id) {
         return Map.of("orderId", id, "status", service.getStatus(id));

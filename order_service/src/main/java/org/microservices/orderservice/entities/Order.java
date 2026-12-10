@@ -1,4 +1,3 @@
-
 package org.microservices.orderservice.entities;
 
 import jakarta.persistence.PrePersist;
@@ -20,46 +19,51 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-// Only ids of other services' data are stored, never their objects.
+// Entité qui représente une commande.
+// On ne stocke que les IDs du client et du produit, jamais leurs objets complets.
 
-// Indique que cette classe correspond à une entité en base de données
+// Indique à JPA que cette classe correspond à une table de la base
 @Entity
-// Le nom de la table
+// Nom de la table dans order_db
 @Table(name = "orders")
-//générer les getters et setter automatiquement
+// Génère automatiquement les getters, setters, equals, hashCode et toString
 @Data
-// générer les constructeurs automatiquement
+// Génère un constructeur sans argument (obligatoire pour JPA)
 @NoArgsConstructor
+// Génère un constructeur avec tous les attributs
 @AllArgsConstructor
-
-// définir l'objet order
 public class Order {
-    //indiquer l'attribut qui représente l'id
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //stratégie d'incrémentation
-    private Long id;
-    // on utilise les ids des entités customer et order (pour faire relation entre eux)
 
+    // Clé primaire, générée par la base (auto-incrément : 1, 2, 3...)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // ID du client, vérifié auprès de customer-service
     @NotNull
     private Long customerId;
 
+    // ID du produit, vérifié auprès de product-service
     @NotNull
     private Long productId;
-    //les autres attributs metier de la commande (order)
 
+    // Nombre d'exemplaires commandés : au moins 1
     @Min(1)
     private int quantity;
 
+    // Prix total = prix du produit x quantité, calculé par le service et jamais envoyé par le client
     @PositiveOrZero
     private double totalPrice;
 
+    // Statut de la commande, stocké sous forme de texte (CONFIRMED, SHIPPED, CANCELLED)
     @NotNull
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
-    //le timestap de la creation( pour le suivi de la commande et géstion des deadline , priorités...)
+
+    // Date et heure de création : utile pour suivre la commande et gérer les délais
     private LocalDateTime createdAt;
 
-    //denerer  le timestamp automatiquement grace a something idk
+    // Appelée automatiquement juste avant l'insertion en base : remplit createdAt si elle est vide
     @PrePersist
     void onCreate() {
         if (createdAt == null) {

@@ -26,13 +26,14 @@ import java.util.List;          // Permet de retourner des listes de commandes
 // Injecter automatiquement les dépendances ci-dessous via le constructeur
 @RequiredArgsConstructor
 public class OrderService {
-
     // Dépendance vers le repository pour lire et écrire les commandes dans MySQL
     private final OrderRepository repository;
     // Dépendance vers customer-service (appelé avec OpenFeign)
     private final CustomerRestClient customerClient;
     // Dépendance vers product-service (appelé avec OpenFeign)
     private final ProductRestClient productClient;
+
+    // =========================   Les méthodes ================================
 
     // Renvoie la liste de toutes les commandes
     public List<Order> findAll() {
@@ -100,14 +101,14 @@ public class OrderService {
                             + ", only " + product.getStock() + " available");
         }
 
-        // 4. On réserve le stock (cela modifie les données d'un AUTRE service)
+        // 4. On réserve le stock pour eviter les erreurs de concurences
         try {
             productClient.reserve(req.getProductId(), req.getQuantity());
         } catch (FeignException.Conflict e) {
             // Quelqu'un d'autre a pris le stock entre la vérification et la réservation
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Not enough stock for product " + req.getProductId()
-                            + ": another order took it first, please retry");
+                            + ":please retry");
         } catch (FeignException e) {
             log.error("stock reservation failed", e);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
@@ -120,8 +121,8 @@ public class OrderService {
             order.setCustomerId(req.getCustomerId());
             order.setProductId(req.getProductId());
             order.setQuantity(req.getQuantity());
-            order.setTotalPrice(product.getPrice() * req.getQuantity()); // Calculé ici, jamais envoyé par le client
-            order.setStatus(OrderStatus.CONFIRMED);                      // Tout est cohérent : la commande est acceptée
+            order.setTotalPrice(product.getPrice() * req.getQuantity()); // Calculé le prix total
+            order.setStatus(OrderStatus.CONFIRMED);
             order.setCreatedAt(LocalDateTime.now());
             return repository.save(order);
         } catch (Exception saveError) {
@@ -130,7 +131,7 @@ public class OrderService {
                 // On remet le stock réservé à l'étape 4 dans product-service
                 productClient.release(req.getProductId(), req.getQuantity());
             } catch (Exception releaseError) {
-                // Cas grave : ni la commande ni la libération du stock n'ont marché
+                //la libération du stock n'as pas fonctionnée
                 log.error("STOCK LEAK: could not release {} x product {}",
                         req.getQuantity(), req.getProductId(), releaseError);
                 throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
@@ -145,13 +146,12 @@ public class OrderService {
 
     // ------------------------------------------------------------------
     // Cycle de vie après la création : CONFIRMED -> SHIPPED  ou  CONFIRMED -> CANCELLED
-    // (une commande REJECTED n'est jamais enregistrée : createOrder lève une erreur avant)
     // ------------------------------------------------------------------
 
     // Annule une commande CONFIRMED et remet le stock dans product-service
     public Order cancelOrder(Long id) {
         Order order = findById(id); // 404 si la commande n'existe pas
-        // On ne peut annuler qu'une commande encore CONFIRMED (pas SHIPPED, ni déjà CANCELLED)
+        // On ne peut annuler qu'une commande encore CONFIRMED
         if (order.getStatus() != OrderStatus.CONFIRMED) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Order " + id + " cannot be cancelled: its status is " + order.getStatus()
@@ -177,7 +177,7 @@ public class OrderService {
                 // On re-réserve le stock qu'on vient de rendre, pour rester cohérent avec la commande
                 productClient.reserve(order.getProductId(), order.getQuantity());
             } catch (Exception reserveError) {
-                // Cas grave : la commande est toujours CONFIRMED mais le stock a été rendu
+                // la commande est toujours CONFIRMED mais le stock a été rendu
                 log.error("STOCK MISMATCH: order {} still CONFIRMED but {} x product {} was released",
                         id, order.getQuantity(), order.getProductId(), reserveError);
                 throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
@@ -229,18 +229,12 @@ public class OrderService {
     public List<Order> findByStatus(String rawStatus) {
         OrderStatus status;
         try {
-            // On accepte les minuscules : "shipped" devient SHIPPED
+            // On accepte les minuscules
             status = OrderStatus.valueOf(rawStatus.trim().toUpperCase());
         } catch (IllegalArgumentException e) {
             // Le texte reçu ne correspond à aucun statut
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Unknown status '" + rawStatus + "'. Allowed values: CONFIRMED, SHIPPED, CANCELLED");
-        }
-        // Les commandes rejetées ne sont pas enregistrées, donc inutile de les chercher
-        if (status == OrderStatus.REJECTED) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Rejected orders are not stored, so there is nothing to list. "
-                            + "Allowed values: CONFIRMED, SHIPPED, CANCELLED");
         }
         return repository.findByStatusOrderByIdAsc(status);
     }
