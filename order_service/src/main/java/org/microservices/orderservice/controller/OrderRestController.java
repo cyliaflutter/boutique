@@ -1,15 +1,14 @@
 package org.microservices.orderservice.controller;
 
-import lombok.RequiredArgsConstructor; // Génère un constructeur pour l'injection de dépendances
-import org.microservices.orderservice.dto.OrderRequest;          // Les données envoyées par le client pour passer une commande
-import org.microservices.orderservice.entities.Order;            // L'entité représentant une commande
-import org.microservices.orderservice.service.OrderService;      // Le service order (logique métier)
-import java.util.List; // Permet de retourner des listes de commandes
-import java.util.Map;  // Permet de retourner une petite réponse clé/valeur pour le statut
-
+import lombok.RequiredArgsConstructor;
+import org.microservices.orderservice.dto.OrderRequest;
+import org.microservices.orderservice.entities.Order;
+import org.microservices.orderservice.service.OrderService;
+import java.util.List;
+import java.util.Map;
 // --- Importations Spring Web ---
-import org.springframework.http.HttpStatus;                 // Contient les codes de réponse HTTP
-import org.springframework.web.bind.annotation.*;           // Importe toutes les annotations REST
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 // Indique que cette classe est un contrôleur REST
 @RestController
@@ -24,7 +23,7 @@ public class OrderRestController {
 
     // POST /orders : crée une nouvelle commande (elle sera CONFIRMED si toutes les vérifications passent)
     @PostMapping
-    // Renvoie le code HTTP 201 (Created) en cas de succès au lieu du 200 par défaut
+    // Renvoie le code HTTP 201 en cas de succès au lieu du 200 par défaut
     @ResponseStatus(HttpStatus.CREATED)
     // Récupère le JSON reçu et le transforme en objet OrderRequest (@RequestBody)
     public Order create(@RequestBody OrderRequest request) {
