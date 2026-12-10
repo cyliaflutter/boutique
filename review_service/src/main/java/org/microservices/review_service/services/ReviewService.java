@@ -23,7 +23,7 @@ public class ReviewService {
     private final ProductClient productClient;
 
     public Review create(CreateReviewRequest req) {
-        // 1. Vérifier que le client existe
+        // vérifie que le client existe
         try {
             customerClient.getById(req.customerId());
         } catch (FeignException.NotFound e) {
@@ -34,7 +34,7 @@ public class ReviewService {
                     "customer-service indisponible");
         }
 
-        // 2. Vérifier que le produit existe
+        // vérifie que le produit existe
         try {
             productClient.getById(req.productId());
         } catch (FeignException.NotFound e) {
@@ -45,13 +45,13 @@ public class ReviewService {
                     "product-service indisponible");
         }
 
-        // 3. Un seul avis par client et par produit
+        // on accepte qu'un seul avis par client et par produit
         if (reviewRepository.existsByCustomerIdAndProductId(req.customerId(), req.productId())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Ce client a déjà noté ce produit");
         }
 
-        // 4. Enregistrer (rien n'est sauvegardé si une vérification échoue)
+        // enregistrer (rien n'est sauvegardé si une vérification échoue)
         Review review = new Review();
         review.setCustomerId(req.customerId());
         review.setProductId(req.productId());

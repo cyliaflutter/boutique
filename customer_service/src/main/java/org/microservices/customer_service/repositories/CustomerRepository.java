@@ -76,9 +76,12 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+// L'interface hérite de JpaRepository, qui permet de récupérer les méthodes effectuant les opérations CRUD.
+
 @Repository
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
-
+    // On ajoute d'autres méthodes personnalisées.
+    // L'annotation @Query permet de définir une requête à exécuter sur la base de donnée, dans notre cas la requête permet de chercher des clients selon leur nom ou prénom
     @Query("""
             SELECT c FROM Customer c
             WHERE LOWER(CONCAT(COALESCE(c.firstName, ''), ' ', COALESCE(c.lastName, '')))

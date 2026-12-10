@@ -20,8 +20,13 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+// représentation des données du service review dans la base de données
+
+// Indique que cette classe correspond à une entité en base de données
 @Entity
+// Spécifie le nom de la table dans la base de données
 @Table(name = "reviews")
+// Génère automatiquement tous les getters, setters et méthodes utilitaires
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -31,7 +36,7 @@ public class Review {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull
+    @NotNull // les attributs ne peuvent pas être vides
     private Long productId;
 
     @NotNull
@@ -39,14 +44,16 @@ public class Review {
 
     @Min(1)
     @Max(5)
-    private int rating; // Note comprise entre 1 et 5
+    private int rating; // Une note est une valeur entre 1 et 5
 
     @Size(max = 1000)
     @Column(length = 1000)
     private String comment;
 
+    //le timestamp de l'ajout d'un avis
     private LocalDateTime createdAt;
 
+    //cette annotation JPA permet d'indiquer que la méthode onCreate() qui ajoute la date et heure, doit être exécutée automatiquement juste avant l'ajout d'un avis.
     @PrePersist
     void onCreate() {
         if (createdAt == null) {
