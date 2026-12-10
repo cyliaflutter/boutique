@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/reviews")
+@RequestMapping("/api/reviews") //définit le path commun
 @RequiredArgsConstructor
 public class ReviewRestController {
 

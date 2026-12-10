@@ -11,7 +11,7 @@
         <module name="product_service" />
         <module name="gateway_service" />
       </profile>
-      <profile name="Annotation profile for review_service" enabled="true">
+      <profile name="Annotation profile for order_service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -19,8 +19,8 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
         </processorPath>
         <module name="customer_service" />
-        <module name="review_service" />
         <module name="order_service" />
+        <module name="review_service" />
       </profile>
     </annotationProcessing>
   </component>
@@ -28,6 +28,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="customer_service" options="-parameters" />
       <module name="eureka-service" options="-parameters" />
+      <module name="eureka_service" options="-parameters" />
       <module name="gateway_service" options="-parameters" />
       <module name="order_service" options="-parameters" />
       <module name="product_service" options="-parameters" />
