@@ -1,27 +1,3 @@
-/**
- package org.microservices.orderservice.entities;
-
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
-
-// Only ids of other services' data are stored, never their objects.
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class Order {
-    private Long id;
-    private Long customerId;
-    private Long productId;
-    private int quantity;
-    private double totalPrice;
-    private OrderStatus status;
-    private LocalDateTime createdAt;
-}
-
-*/
 
 package org.microservices.orderservice.entities;
 
@@ -33,6 +9,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -51,11 +32,19 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     private Long customerId;
+
+    @NotNull
     private Long productId;
+
+    @Min(1)
     private int quantity;
+
+    @PositiveOrZero
     private double totalPrice;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
