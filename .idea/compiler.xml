@@ -9,7 +9,6 @@
         <outputRelativeToContentRoot value="true" />
         <module name="eureka-service" />
         <module name="eureka_service" />
-        <module name="config_service" />
         <module name="config_service (1)" />
         <module name="product_service" />
         <module name="gateway_service" />
