@@ -8,18 +8,11 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="eureka-service" />
-        <module name="product_service" />
+        <module name="eureka_service" />
+        <module name="config_service" />
         <module name="config_service (1)" />
+        <module name="product_service" />
         <module name="gateway_service" />
-      </profile>
-      <profile name="Annotation profile for order_service" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
-        </processorPath>
-        <module name="order_service" />
       </profile>
       <profile name="Annotation profile for review_service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -27,15 +20,12 @@
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
         </processorPath>
         <module name="customer_service" />
         <module name="review_service" />
+        <module name="order_service" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="config_service" target="1.8" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
