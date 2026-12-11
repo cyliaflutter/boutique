@@ -19,11 +19,8 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-<<<<<<< HEAD
 // Entité qui représente une commande.
 // On ne stocke que les IDs du client et du produit, jamais leurs objets complets.
-=======
->>>>>>> 61c3b9b1b180197e9e4ab573b33c96e50aa464d9
 
 // Indique à JPA que cette classe correspond à une table de la base
 @Entity
@@ -62,18 +59,12 @@ public class Order {
     @NotNull
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
-<<<<<<< HEAD
 
     // Date et heure de création : utile pour suivre la commande et gérer les délais
     private LocalDateTime createdAt;
 
-    // Appelée automatiquement juste avant l'insertion en base : remplit createdAt si elle est vide
-=======
-    //le timestamp de la creation( pour le suivi de la commande et géstion des deadline , priorités...)
-    private LocalDateTime createdAt;
 
     //cette annotation JPA permet d'indiquer que la méthode onCreate() qui ajoute la date et heure, doit être exécutée automatiquement juste avant l'ajout d'une commande.
->>>>>>> 61c3b9b1b180197e9e4ab573b33c96e50aa464d9
     @PrePersist
     void onCreate() {
         if (createdAt == null) {
